@@ -12,7 +12,7 @@ import { Loja } from "./Loja.ts";
 //começa o jogo
 const teclado = prompt();
 
-teclado("Pressione enter para continuar...")
+teclado("Hi-Gain the game: \nPressione enter para continuar...")
 
 //não sei se há redundancia em alguma outra parte do codigo com essa parte do equip,
 

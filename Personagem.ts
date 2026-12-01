@@ -98,6 +98,9 @@ export class Personagem {
 //esses são os métodos que definem o comportamento do objeto, ou seja, as ações que ele pode realizar. No caso da classe Personagem, os métodos são: treinarSkill(), descansar(), gastarEnergia() e receberMoney().
     
       treinarSkill(): void {
+        if (this._energia <= 0) {
+            throw new Error("Sem energia suficiente para treinar!");
+        }
         const gastoEnergia = Math.floor((5 + Math.random() * 5) * this._equip.multEnergia);
         const ganhoSkill = Math.floor((5 + Math.random() * 5) * this._equip.multSkill);
 
@@ -106,6 +109,8 @@ export class Personagem {
                 this._energia = 0;
             }
         this._skill += ganhoSkill;
+
+        
     }
         descansar(): void {
             this._energia += Math.floor(10 + Math.random() * 10);
