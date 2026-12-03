@@ -1,15 +1,16 @@
 import { Personagem } from "./Personagem.ts";
 import { Mania } from "./Mania.ts";
+import { Local } from "./Local.ts";
 
 export abstract class Show {
-    local: string;
+    local: Local;
     protected premioBase: number;
     protected custoEnergia: number;
     protected popularidadeMinima: number;
     protected skillMinima: number;
 
     constructor(
-        local: string,
+        local: Local,
         premioBase: number,
         popularidadeMinima: number,
         skillMinima: number,

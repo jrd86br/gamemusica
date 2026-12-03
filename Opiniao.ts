@@ -1,8 +1,9 @@
 import { Show } from "./Show.ts";
+import { Local } from "./Local.ts";
 
 export class Opiniao extends Show {
     constructor() {
-        super("Bar Opinião", 385, 35, 200, 40)  // define local, premio base, popularidade minima, skill mínima e custo de energia
+        super(new Local("Bar Opinião", "R. José do Patrocínio", "Cidade Baixa", "834"), 385, 35, 200, 40);  // define local, premio base, popularidade minima, skill mínima e custo de energia
     }
 
     protected calcularGanho(precisao: number): number {

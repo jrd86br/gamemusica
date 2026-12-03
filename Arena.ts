@@ -1,8 +1,9 @@
 import { Show } from "./Show.ts";
+import { Local } from "./Local.ts";
 
 export class Arena extends Show {
     constructor() {
-        super("Arena", 500, 50, 300, 50); // define local, premio base, popularidade minima, skill mínima e custo de energia
+        super(new Local("Arena", "Av. Padre Leopoldo Brentano", "Farrapos", "110"), 500, 50, 300, 50); // define local, premio base, popularidade minima, skill mínima e custo de energia
     }
 
     protected calcularGanho(precisao: number): number {

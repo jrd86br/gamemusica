@@ -125,9 +125,9 @@ while (option !== 9) {
                     console.log("Onde será o próximo show?");
                     shows.forEach((show, index) => {
                        if (show.desbloqueado(personagemSelecionado!)) {
-                            console.log(`${index + 1}. ${show.local} | Prêmio: ${show.premio}`);
+                            console.log(`${index + 1}. ${show.local.nome} | Prêmio: ${show.premio}`);
                         } else {
-                            console.log(`${index + 1}. ${show.local} (Bloqueado) Exigências: Popularidade mínima: ${show.popMinima}, Skill mínima: ${show.skillExigida}`);
+                            console.log(`${index + 1}. ${show.local.nome} (Bloqueado) Exigências: Popularidade mínima: ${show.popMinima}, Skill mínima: ${show.skillExigida}`);
                         }
                         console.log(`   ${show.descricao()}`);
                     });
@@ -150,7 +150,8 @@ while (option !== 9) {
                         console.log(`\n⚠️ ${personagemSelecionado!.nome} não tem energia suficiente para tocar nesse show!`);
                         break;
                     }
-                    console.log(`\n🎤 ${personagemSelecionado!.nome} vai tocar no show em ${show.local}!`);
+                    //mostra quando o personagem vai tocar o local do show
+                    console.log(`\n🎤 ${personagemSelecionado!.nome} vai tocar no show em ${show.local.enderecoCompleto()}!`);
                     teclado("Pressione enter para começar a tocar...");
                     const ganho = show.tocar(personagemSelecionado!, teclado);
                     if (ganho >= show.premio) {

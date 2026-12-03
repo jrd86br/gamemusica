@@ -1,8 +1,9 @@
 import { Show } from "./Show.ts";
+import { Local } from "./Local.ts";
 
 export class JJ extends Show {
     constructor() {
-        super("Johnnie Jack", 250, 20, 100, 30); // define local, premio base, popularidade minima, skill mínima e custo de energia
+        super(new Local("Johnnie Jack", "R. Santos Dumont", "Centro", "590"), 250, 20, 100, 30); // define local, premio base, popularidade minima, skill mínima e custo de energia
     }
 
     protected calcularGanho(precisao: number): number {
