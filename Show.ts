@@ -2,27 +2,32 @@ import { Personagem } from "./Personagem.ts";
 import { Mania } from "./Mania.ts";
 import { Local } from "./Local.ts";
 
+//TODO: Local tem que ser uma classe. Ex.: Bar do Zé, Porto, Rua XPTO
+//TODO: Custo Energia não obrigatório na criação, mas gerado randomicamente entre X e Y.
 export abstract class Show {
-    local: Local;
+    protected _localShow: Local;
     protected premioBase: number;
     protected custoEnergia: number;
     protected popularidadeMinima: number;
     protected skillMinima: number;
 
     constructor(
-        local: Local,
+        localShow: Local,
         premioBase: number,
         popularidadeMinima: number,
         skillMinima: number,
         custoEnergia: number
     ) {
-        this.local = local;
+        this._localShow = localShow;
         this.premioBase = premioBase;
         this.popularidadeMinima = popularidadeMinima;
         this.skillMinima = skillMinima;
         this.custoEnergia = custoEnergia;
     }
 
+    get localShow(): Local {
+        return this._localShow;
+    }
     get premio(): number {
         return this.premioBase;
     }
